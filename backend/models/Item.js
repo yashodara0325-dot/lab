@@ -12,10 +12,11 @@ const itemSchema = new mongoose.Schema(
       required: [true, "Category is required"],
       trim: true,
     },
+    
     price: {
-        type:Number,
-        required: [true, "Price is required"],
-        min: [0, "Price cannot be negative"],
+      type: Number,
+      required: [true, "Price is required"],
+      min: [0, "Price cannot be negative"],
     },
 
     description: {
@@ -26,8 +27,8 @@ const itemSchema = new mongoose.Schema(
 
     serialNumber: {
       type: Number,
-      required: [true, "SerialNumber is required"],
-      trim: true,
+      required: [true, "Serial number is required"],
+      unique: true,
     },
 
 

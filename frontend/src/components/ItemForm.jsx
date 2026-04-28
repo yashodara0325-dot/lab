@@ -5,9 +5,7 @@ function ItemForm({ initialValues, onSubmit, submitText }) {
     initialValues || {
       name: "",
       category: "",
-      price: "",
       description: "",
-      serialNumber: "",
       imageUrl: "",
     }
   );
@@ -35,8 +33,16 @@ function ItemForm({ initialValues, onSubmit, submitText }) {
       <label>Category</label>
       <input name="category" value={formData.category} onChange={handleChange} required />
 
-     <label>Price</label>
-     <input type="number" name="price" value={formData.price} onChange={handleChange} required/>
+
+      <label>Price</label>
+      <input
+        name="price"
+        type="number"
+        value={formData.price}
+        onChange={handleChange}
+        required
+        min="0"
+      />  
 
       <label>Description</label>
       <textarea
@@ -49,12 +55,13 @@ function ItemForm({ initialValues, onSubmit, submitText }) {
 
       <label>Serial Number</label>
       <input
-          type="number"
-          name="serialNumber"
-          value={formData.serialNumber}
-          onChange={handleChange}
-          required
+        name="serialNumber"
+        type="number"
+        value={formData.serialNumber}
+        onChange={handleChange}
+        required
       />
+
 
       <label>Image URL</label>
       <input name="imageUrl" value={formData.imageUrl} onChange={handleChange} />
